@@ -1,41 +1,52 @@
 # PSOC&trade; Control MCU: PMSM FOC SL with 3-shunt
 
 
-This code example demonstrates sensorless 3-shunt Field-Oriented Control (FOC) for a Permanent Magnet Synchronous Motor (PMSM) using Infineon’s PSOC&trade; Control C3 MCU. The MCDI solution personality is employed for core peripheral configurations.
+This code example demonstrates 3-shunt Field-Oriented Control (FOC) for a Permanent Magnet Synchronous Motor (PMSM) using Infineon’s PSOC&trade; Control C3 MCU. The MCDI solution personality is employed for core peripheral configurations. Code example includes the following solutions.
+- Sensorless PMSM FOC with 3-shunt (KIT_PSC3M5_CC2, REF_80VDC_3_5_KW_OPE2)
+- Hall sensor-based PMSM FOC (KIT_PSC3M5_CC2)
+- Hall sensor-based Trapezoidal Block Commutation (KIT_PSC3M5_CC2)
 
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-ce240243-foc-3-shunt)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDAyNDMiLCJTcGVjIE51bWJlciI6IjAwMi00MDI0MyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IENvbnRyb2wgTUNVOiBQTVNNIEZPQyBTTCB3aXRoIDMtc2h1bnQiLCJyaWQiOiJhYmhpc2hlay5wcmFzaGFudEBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjMuMS4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDAyNDMiLCJTcGVjIE51bWJlciI6IjAwMi00MDI0MyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IENvbnRyb2wgTUNVOiBQTVNNIEZPQyBTTCB3aXRoIDMtc2h1bnQiLCJyaWQiOiJhYmhpc2hlay5wcmFzaGFudEBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjMuMi4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
 
 
 ## Requirements
 
-- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.5 or later
-- Board support package (BSP) minimum required version: 1.0.3
+- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.8 or later
+-  ModusToolbox&trade; Motor Suite GUI : 2.9.0 or later
+- Board support package (BSP) minimum required version:
+  - KIT_PSC3M5_CC2: 1.0.3
+  - REF_80VDC_3_5_KW_OPE2: 3.0.1
 - Programming language: C
 - Associated parts: All [PSOC&trade; Control C3 MCUs](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-control-arm-cortex-m33-mcu)
-- Motor Control Library : v3.0.0 or later 
+- Motor Control Library : v3.2.0 or later 
 
 ## Supported toolchains (make variable 'TOOLCHAIN')
 
-- GNU Arm&reg; Embedded Compiler v11.3.1 (`GCC_ARM`) – Default value of `TOOLCHAIN`
+- GNU Arm&reg; Embedded Compiler v14.2.1 (`GCC_ARM`) – Default value of `TOOLCHAIN`
 - IAR C/C++ Compiler v9.50.2 (`IAR`)
 
 
 ## Supported kits (make variable 'TARGET')
 
 - [KIT_PSC3M5_CC2 Motor Control Card](https://www.infineon.com/evaluation-board/KIT-PSC3M5-CC2) (`KIT_PSC3M5_CC2`)) – Default value of `TARGET`
+- [3.5KW motor control reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF-80VDC-3-5KW-OPE2`)
 
 ## Hardware setup
 
-See the respective kit quick start guide for the hardware setup information. For details, see [KIT_PSC3M5_MC1 PSOC&trade; Control C3M5 Complete System Motor Control Kit](https://www.infineon.com/evaluation-board/KIT-PSC3M5-MC1).
+Refer to the respective kit quick start guide for the hardware setup information
+-  [KIT_PSC3M5_MC1 PSOC&trade; Control C3M5 Complete System Motor Control Kit](https://www.infineon.com/KIT_PSC3M5_MC1) (`KIT_PSC3M5_MC1`)
+-  [PSOC&trade; Control C3M5 80V, 3.5 kW BLDC motor drive reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF_80VDC_3_5_KW_OPE2`)
 
+   <b>Note: In Kit "REF_80VDC_3_5_KW_OPE2", VBAT+ and VIN are connected out of the box. If the board fails to power up, verify that this bypass is intact.<b>
+   
 ## Software setup
 
 See the [ModusToolbox&trade; tools package installation guide](https://www.infineon.com/ModusToolboxInstallguide) for information about installing and configuring the tools package.
 
-Install ModusToolbox&trade; Motor Suite GUI from the [Infineon Developer Center](https://www.infineon.com/idc) to evaluate the GUI features.
+This example requires ModusToolbox&trade; Motor Suite GUI to evaluate the GUI features. It can be installed from the [Infineon Developer Center](https://www.infineon.com/idc)
 
 
 ## Using the code example
@@ -288,6 +299,14 @@ Follow the instructions in your preferred IDE.
 
 ## Design and implementation
 
+This code example is created using the PSOC&trade; Control C3M5 MCU resources and Infineon motor control library (middleware asset).
+
+There are three major control types that are supported, namely:
+- Rotor Field Oriented (RFO) control
+- Stator Field Oriented (SFO) control
+- Trapezoidal Block Commutation (TBC) control
+These control types are selectable as build configurations in ModusToolbox&trade;, IAR, and Visual Studio.
+By choosing a specific build configuration, only the code pertaining to that build configuration is compiled and included.
 This code example is created using PSOC&trade; Control C3 MCU resources and infineon motor control library (middleware asset). ModusToolbox&trade; MCDI personality with device configurator has been used to configure the peripherals.
 
 
@@ -323,6 +342,7 @@ Document title: *CE240243* – *Motor Control: PMSM FOC SL with 3-shunt*
  3.0.0   | Updated for motor-ctrl-lib 3.0.0
  3.0.1   | Updated for motor-ctrl-lib 3.1.0
  3.1.0   | Updated as per motor-ctrl-lib 3.2.0
+ 3.2.0   | Added "REF_80VDC_3_5_KW_OPE2" Kit support
 <br>
 
 

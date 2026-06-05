@@ -56,8 +56,22 @@ void vres_0_motor_0_slow_callback(void);
  */
 void vres_0_motor_0_fast_callback(void);
 
+__STATIC_INLINE void MCU_InitChipInfo(void);
+__STATIC_INLINE void MCU_PhaseUEnterHighZ(void);
+__STATIC_INLINE void MCU_PhaseUEnterHighZ(void);
+__STATIC_INLINE void MCU_PhaseVEnterHighZ(void);
+__STATIC_INLINE void MCU_PhaseVExitHighZ(void);
+__STATIC_INLINE void MCU_PhaseWEnterHighZ(void);
+__STATIC_INLINE void MCU_PhaseWExitHighZ(void);
+__STATIC_INLINE float MCU_TempSensorCalc(void);
+__STATIC_INLINE void MCU_InitADCs(void);
+__STATIC_INLINE void MCU_InitTimers(void);
+__STATIC_INLINE void MCU_FlashInit(void);
+__STATIC_INLINE void MCU_InitPosInterface(void);
+__STATIC_INLINE void MCU_RestartKilledPWMs(void);
+
 /******************************************************************************/
-static void MCU_RestartKilledPWMs(void)
+__STATIC_INLINE void MCU_RestartKilledPWMs(void)
 {
     // Restart PWM counters if stopped by kill (counter not running)
     if (!(Cy_TCPWM_PWM_GetStatus(vres_0_motor_0_cfg.tcpwmBase, 
@@ -72,14 +86,14 @@ static void MCU_RestartKilledPWMs(void)
     }
 }
 
-static inline void MCU_InitChipInfo(void)
+__STATIC_INLINE void MCU_InitChipInfo(void)
 {
     mc_info.chip_id = Cy_SysLib_GetDevice();
     mc_info.chip_id <<= 16;
     mc_info.chip_id |= Cy_SysLib_GetDeviceRevision();
 }
 
-static inline void MCU_PhaseUEnterHighZ(void)
+__STATIC_INLINE void MCU_PhaseUEnterHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMUL_PORT, PWMUL_NUM, HSIOM_SEL_GPIO);
     Cy_GPIO_SetHSIOM(PWMUH_PORT, PWMUH_NUM, HSIOM_SEL_GPIO);
@@ -87,13 +101,13 @@ static inline void MCU_PhaseUEnterHighZ(void)
     Cy_GPIO_Clr(PWMUH_PORT, PWMUH_NUM);
 }
 
-static inline void MCU_PhaseUExitHighZ(void)
+__STATIC_INLINE void MCU_PhaseUExitHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMUL_PORT, PWMUL_NUM, PWMUL_HSIOM);
     Cy_GPIO_SetHSIOM(PWMUH_PORT, PWMUH_NUM, PWMUH_HSIOM);
 }
 
-static inline void MCU_PhaseVEnterHighZ(void)
+__STATIC_INLINE void MCU_PhaseVEnterHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMVL_PORT, PWMVL_NUM, HSIOM_SEL_GPIO);
     Cy_GPIO_SetHSIOM(PWMVH_PORT, PWMVH_NUM, HSIOM_SEL_GPIO);
@@ -101,13 +115,13 @@ static inline void MCU_PhaseVEnterHighZ(void)
     Cy_GPIO_Clr(PWMVH_PORT, PWMVH_NUM);
 }
 
-static inline void MCU_PhaseVExitHighZ(void)
+__STATIC_INLINE void MCU_PhaseVExitHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMVL_PORT, PWMVL_NUM, PWMVL_HSIOM);
     Cy_GPIO_SetHSIOM(PWMVH_PORT, PWMVH_NUM, PWMVH_HSIOM);
 }
 
-static inline  void MCU_PhaseWEnterHighZ(void)
+__STATIC_INLINE void MCU_PhaseWEnterHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMWL_PORT, PWMWL_NUM, HSIOM_SEL_GPIO);
     Cy_GPIO_SetHSIOM(PWMWH_PORT, PWMWH_NUM, HSIOM_SEL_GPIO);
@@ -115,14 +129,14 @@ static inline  void MCU_PhaseWEnterHighZ(void)
     Cy_GPIO_Clr(PWMWH_PORT, PWMWH_NUM);
 }
 
-static inline void MCU_PhaseWExitHighZ(void)
+__STATIC_INLINE void MCU_PhaseWExitHighZ(void)
 {
     Cy_GPIO_SetHSIOM(PWMWL_PORT, PWMWL_NUM, PWMWL_HSIOM);
     Cy_GPIO_SetHSIOM(PWMWH_PORT, PWMWH_NUM, PWMWH_HSIOM);
 }
 
 // Temperature sensor calculations
-static inline float MCU_TempSensorCalc(void)
+__STATIC_INLINE float MCU_TempSensorCalc(void)
 {
     // Local result holder
     float result = 0.0f;
@@ -161,53 +175,74 @@ static inline float MCU_TempSensorCalc(void)
     return result;
 }
 
-static inline void MCU_InitADCs(void)
+__STATIC_INLINE void MCU_InitPosInterface(void)
+{
+#if defined(POSIF_ENC_HW)
+
+    Cy_TCPWM_MOTIF_Enable(POSIF_ENC_HW);
+    Cy_TCPWM_MOTIF_Quaddec_Init(POSIF_ENC_HW, &POSIF_ENC_quaddec_config);
+    Cy_TCPWM_MOTIF_Quaddec_Output_Config(POSIF_ENC_HW, &POSIF_ENC_quaddec_output_config);
+#endif
+}
+
+
+__STATIC_INLINE void MCU_InitADCs(void)
 {
     //Start HPPASS Module
     pass_0_start(); 
 
     // ADC conversion coefficients .............................................
+    float cs_gain = motor[0].params_ptr->sys.analog.shunt.opamp_gain;
 
-    // Shunt gain and scale factors
-    float cs_gain = ADC_CS_OPAMP_GAIN;
+    if(motor[0].params_ptr->sys.analog.cs_meas_type == Active_Sensor)
+    {
+      mcu[0].adc_scale.i_uvw = (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f) / ((1<<12U) * motor[0].params_ptr->sys.analog.shunt.current_sensitivity * cs_gain); // [A/ticks]
+    }
+    else
+    {
+      mcu[0].adc_scale.i_uvw = (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f) / ((1<<12U) * motor[0].params_ptr->sys.analog.shunt.res * cs_gain); // [A/ticks]
+    }
 
-    mcu[0].adc_scale.i_uvw =
-        (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f)
-        / ((1 << 12U) * motor[0].params_ptr->sys.analog.shunt.res * cs_gain); // [A/ticks]
 
     mcu[0].adc_scale.v_uvw = (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f) / ((1<<12U) * motor[0].params_ptr->sys.analog.volt.vuvw_adc_scale); // [V/ticks]
     mcu[0].adc_scale.v_dc = (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f) / ((1<<12U) * motor[0].params_ptr->sys.analog.volt.vdc_adc_scale); // [V/ticks]
-
-    mcu[0].adc_scale.v_pot = 1.0f / (1 << 12U); // [%/ticks]
-
+    mcu[0].adc_scale.v_pot = 1.0f / (1<<12U); // [%/ticks]
 #if (ACTIVE_TEMP_SENSOR)
-    mcu[0].adc_scale.temp_ps =
-        (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f)
-        / ((1 << 12U) * TEMP_SENSOR_SCALE); // [Celsius/ticks]
-#else
-    // passive NTC
-    mcu[0].adc_scale.temp_ps = 1.0f / (1 << 12U); // [1/ticks], normalized voltage wrt Vcc
-#endif
+    mcu[0].adc_scale.temp_ps = (ADC_VREF_GAIN * CY_CFG_PWR_VDDA_MV * 1.0E-3f) / ((1<<12U) * TEMP_SENSOR_SCALE); // [Celsius/ticks]
+#else // passive NTC
+    mcu[0].adc_scale.temp_ps = 1.0f / (1<<12U); // [1/ticks], normalized voltage wrt Vcc
+#endif  
+    
+    // Configure ADC modules ...................................................
+    Cy_HPPASS_Init(&pass_0_config);
 }
 
-static inline void MCU_InitTimers(void)
+__STATIC_INLINE void MCU_InitTimers(void)
 {
     mtb_mcdi_init(&vres_0_motor_0_cfg);
     
-#if defined (EXE_TIMER_ENABLED)
-    //Init Execution time capture timer
-    Cy_TCPWM_Counter_Init(EXE_TIMER_HW, EXE_TIMER_NUM, &EXE_TIMER_config);      
-#endif
-
     // Clock frequencies .......................................................
-    mcu[0].clk.tcpwm = Cy_SysClk_PeriPclkGetFrequency(
-        (en_clk_dst_t)CLK_TCPWM_GRP_NUM, CY_SYSCLK_DIV_8_BIT, CLK_TCPWM_NUM); // [Hz]
-        
+    mcu[0].clk.tcpwm = Cy_SysClk_PeriPclkGetFrequency((en_clk_dst_t)CLK_TCPWM_GRP_NUM, CY_SYSCLK_DIV_8_BIT, CLK_TCPWM_NUM); // [Hz]
+    mcu[0].clk.hall = Cy_SysClk_PeriPclkGetFrequency((en_clk_dst_t)CLK_HALL_GRP_NUM, CY_SYSCLK_DIV_8_BIT, CLK_HALL_NUM); // [Hz]
+    mcu[0].clk.encoder = Cy_SysClk_PeriPclkGetFrequency((en_clk_dst_t)CLK_ENC_GRP_NUM, CY_SYSCLK_DIV_8_BIT, CLK_ENC_NUM); // [Hz]
+
+    // Timer calculations ......................................................
+    motor[0].hall_ptr->per_cap_freq = mcu[0].clk.hall; // [Hz]
+    motor[0].inc_encoder_ptr->per_cap_freq = mcu[0].clk.encoder; // [Hz]
+    mcu[0].pwm.count = 0U;
+    mcu[0].pwm.period = ((uint32_t)(mcu[0].clk.tcpwm * motor[0].params_ptr->sys.samp.tpwm))&(~((uint32_t)(0x1))); // must be even
+    mcu[0].pwm.duty_cycle_coeff = (float)(mcu[0].pwm.period >> 1);
+    mcu[0].pwm.deadtime = ((uint32_t)(mcu[0].clk.tcpwm * motor[0].params_ptr->sys.samp.deadtime)); 
+    mcu[0].isr0.count = 0U;
+    mcu[0].isr0.period = mcu[0].pwm.period * motor[0].params_ptr->sys.samp.fpwm_fs0_ratio;
+    mcu[0].isr0.duty_cycle_coeff = (float)(mcu[0].isr0.period);
+    mcu[0].isr1.count = 0U;
+    mcu[0].isr1.period = mcu[0].isr0.period * motor[0].params_ptr->sys.samp.fs0_fs1_ratio;
+    mcu[0].isr1.duty_cycle_coeff = (float)(mcu[0].isr1.period);
     mcu[0].isr0_exe.sec_per_tick = (1.0f/mcu[0].clk.tcpwm); // [sec/ticks]
     mcu[0].isr0_exe.inv_max_time = motor[0].params_ptr->sys.samp.fs0; // [1/sec]
     mcu[0].isr1_exe.sec_per_tick = (1.0f/mcu[0].clk.tcpwm); // [sec/ticks]
     mcu[0].isr1_exe.inv_max_time = motor[0].params_ptr->sys.samp.fs1; // [1/sec]A
-    mcu[0].pwm.deadtime = ((uint32_t)(mcu[0].clk.tcpwm * motor[0].params_ptr->sys.samp.deadtime)); 
 
     // Timer calculations ......................................................
     mcu[0].pwm.period = ((uint32_t)(mcu[0].clk.tcpwm * motor[0].params_ptr->sys.samp.tpwm)) & 
@@ -266,24 +301,24 @@ static inline void MCU_InitTimers(void)
         vres_0_motor_0_cfg.tcpwmBase,
         vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx,
         mcu[0].pwm.period >> 2); // Start with duty cycle = 50%
-		
+        
     Cy_TCPWM_PWM_PWMDeadTime(
-		vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.tcpwmBase, 
         vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx, 
         mcu[0].pwm.deadtime); // set dead time value
-		
+        
     Cy_TCPWM_PWM_PWMDeadTimeN(
-		vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.tcpwmBase, 
         vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx, 
         mcu[0].pwm.deadtime); // set dead time value
-		
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuff(
-		vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.tcpwmBase, 
         vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx, 
         mcu[0].pwm.deadtime); // set dead time value
-		
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuffN(
-		vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.tcpwmBase, 
         vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx, 
         mcu[0].pwm.deadtime); // set dead time value
 
@@ -314,24 +349,24 @@ static inline void MCU_InitTimers(void)
         mcu[0].pwm.period >> 2); // Start with duty cycle = 50%
 
     Cy_TCPWM_PWM_PWMDeadTime(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeN(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuff(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuffN(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_V].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
     
     // W channel
     Cy_TCPWM_PWM_SetPeriod0(
@@ -360,33 +395,45 @@ static inline void MCU_InitTimers(void)
         mcu[0].pwm.period >> 2); // Start with duty cycle = 50%
         
     Cy_TCPWM_PWM_PWMDeadTime(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeN(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuff(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
-		
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
+        
     Cy_TCPWM_PWM_PWMDeadTimeBuffN(
-		vres_0_motor_0_cfg.tcpwmBase, 
-		vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
-		mcu[0].pwm.deadtime); // set dead time value
+        vres_0_motor_0_cfg.tcpwmBase, 
+        vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_W].idx, 
+        mcu[0].pwm.deadtime); // set dead time value
 
     // Slow timer carrier
     Cy_TCPWM_PWM_SetPeriod0(
         vres_0_motor_0_cfg.tcpwmBase,
         vres_0_motor_0_cfg.tmr[MTB_MCDI_TMR_SLOW].idx,
         mcu[0].isr1.period - 1U); // Sawtooth carrier
+        
+#if defined (EXE_TIMER_ENABLED)
+    //Init Execution time capture timer
+    Cy_TCPWM_Counter_Init(EXE_TIMER_HW, EXE_TIMER_NUM, &EXE_TIMER_config);      
+#endif
+#if defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC)
+    Cy_TCPWM_Counter_Init(HALL_TIMER_HW, HALL_TIMER_NUM, &HALL_TIMER_config);   // Hall sensor speed capture
+#endif
+#if defined(POSIF_ENC_HW)
+    Cy_TCPWM_Counter_Init(ENC_POS_CNTR_HW, ENC_POS_CNTR_NUM, &ENC_POS_CNTR_config);
+    Cy_TCPWM_Counter_Init(ENC_TIME_BTW_TICKS_HW, ENC_TIME_BTW_TICKS_NUM, &ENC_TIME_BTW_TICKS_config);
+#endif
 }
 
-static inline void MCU_FlashInit(void)
+__STATIC_INLINE void MCU_FlashInit(void)
 {
     // EEPROM Emulator configuration
     mcu[0].eeprom.config.eepromSize          = srss_0_eeprom_0_SIZE;
@@ -397,10 +444,7 @@ static inline void MCU_FlashInit(void)
     mcu[0].eeprom.config.userFlashStartAddr  = (uint32_t)Em_Eeprom_Storage[0U];
 
     // Initialize EEPROM emulator
-    mcu[0].eeprom.status = Cy_Em_EEPROM_Init(
-        &mcu[0].eeprom.config,
-        &mcu[0].eeprom.context
-    );
+    mcu[0].eeprom.status = Cy_Em_EEPROM_Init(&mcu[0].eeprom.config, &mcu[0].eeprom.context);
 
     // Mark initialization as complete
     mcu[0].eeprom.init_done = true;
@@ -412,6 +456,51 @@ void vres_0_motor_0_fast_callback(void)
 #if defined (EXE_TIMER_ENABLED)
     MCU_StartTimeCap(&mcu[0].isr0_exe);
 #endif        
+
+#if defined(CTRL_METHOD_TBC)
+    if(motor[0].ctrl_ptr->block_comm.enter_high_z_flag.u) { MCU_PhaseUEnterHighZ(); }
+    if(motor[0].ctrl_ptr->block_comm.enter_high_z_flag.v) { MCU_PhaseVEnterHighZ(); }
+    if(motor[0].ctrl_ptr->block_comm.enter_high_z_flag.w) { MCU_PhaseWEnterHighZ(); }
+
+    if(motor[0].ctrl_ptr->block_comm.exit_high_z_flag.u) { MCU_PhaseUExitHighZ(); }
+    if(motor[0].ctrl_ptr->block_comm.exit_high_z_flag.v) { MCU_PhaseVExitHighZ(); }
+    if(motor[0].ctrl_ptr->block_comm.exit_high_z_flag.w) { MCU_PhaseWExitHighZ(); }
+#endif
+
+#if defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC)
+
+#if defined(POSIF_ENC_HW)
+    if(motor[0].params_ptr->sys.fb.mode == AqB_Enc)
+    {
+        motor[0].inc_encoder_ptr->pos_cap = Cy_TCPWM_Counter_GetCounter(ENC_POS_CNTR_HW, ENC_POS_CNTR_NUM);
+        motor[0].inc_encoder_ptr->per_cap = Cy_TCPWM_Counter_GetCapture(ENC_TIME_BTW_TICKS_HW, ENC_TIME_BTW_TICKS_NUM);
+        motor[0].inc_encoder_ptr->dir_cap = Cy_TCPWM_MOTIF_Get_Quaddec_Rotation_Direction(POSIF_ENC_HW) ? +1.0f : -1.0f;
+        //motor[0].faults_ptr->flags.sw.encoder = 0b0;
+    }
+#endif
+
+#if defined(HALL_0_PORT) && defined(HALL_1_PORT) && defined(HALL_2_PORT)
+    if(motor[0].params_ptr->sys.fb.mode == Hall)
+    {
+        motor[0].hall_ptr->signal.u = !Cy_GPIO_Read(HALL_0_PORT, HALL_0_NUM);
+        motor[0].hall_ptr->signal.v = !Cy_GPIO_Read(HALL_1_PORT, HALL_1_NUM);
+        motor[0].hall_ptr->signal.w = !Cy_GPIO_Read(HALL_2_PORT, HALL_2_NUM);
+
+    // SW capture (w/o POSIF)
+    static bool hall_cap_sig, hall_cap_sig_prev = false;
+    static uint32_t hall_cap_val, hall_cap_val_prev = 0U;
+    hall_cap_sig = motor[0].hall_ptr->signal.u ^ motor[0].hall_ptr->signal.v ^ motor[0].hall_ptr->signal.w; // 6 steps per revolution
+    if(TRANS_EDGE(hall_cap_sig_prev, hall_cap_sig))
+    {
+
+        hall_cap_val = Cy_TCPWM_Counter_GetCounter(HALL_TIMER_HW, HALL_TIMER_NUM);
+        motor[0].hall_ptr->per_cap = hall_cap_val - hall_cap_val_prev;
+        hall_cap_val_prev = hall_cap_val;
+    }
+    hall_cap_sig_prev = hall_cap_sig;
+    }
+#endif  /*End of #if defined (HALL_0_PORT && HALL_1_PORT && HALL_2_PORT)*/
+#endif  /*#if defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC)*/
 
     /* For 3-shunt typically three phase currents U/V/W are being measured: */
     motor[0].sensor_iface_ptr->i_samp_0.raw =
@@ -462,7 +551,7 @@ void vres_0_motor_0_slow_callback(void)
     // using simple gate drivers
     motor[0].sensor_iface_ptr->digital.fault =
         !Cy_GPIO_Read(N_FAULT_HW_PORT, N_FAULT_HW_NUM);
-	// Detect kill via TCPWM: counter not running indicates kill event
+    // Detect kill via TCPWM: counter not running indicates kill event
     if (!(Cy_TCPWM_PWM_GetStatus(vres_0_motor_0_cfg.tcpwmBase, 
           vres_0_motor_0_cfg.pwm[MTB_MCDI_PWM_U].idx) & CY_TCPWM_PWM_STATUS_COUNTER_RUNNING))
     {
@@ -532,7 +621,7 @@ void MCU_Init(uint8_t motor_id)
     MCU_InitChipInfo();
     MCU_InitADCs();
     MCU_InitTimers();
-    
+    MCU_InitPosInterface();
 #if (MOTOR_CTRL_NO_OF_SCOPE_CHANNELS > 0) /*if scope is enabled*/
     static bool probe_scope_initialized = false;
     if (!probe_scope_initialized)
@@ -599,15 +688,15 @@ void MCU_GateDriverExitHighZ(uint8_t motor_id)
             MCU_PhaseWExitHighZ();
         }
     } 
-	else
-	{
+    else
+    {
         if(motor_inst == MOTOR_CTRL_ID_MOTOR0)  /*Motor 0*/
         {
             if(phase_control&0x1){MCU_PhaseUExitHighZ(); }  //Phase U control enabled
             if(phase_control&0x2){MCU_PhaseVExitHighZ(); }  //Phase V control enabled
             if(phase_control&0x4){MCU_PhaseWExitHighZ(); }  //Phase W control enabled
         }
-	}
+    }
 
 }
 void MCU_StartPeripherals(uint8_t motor_id)
@@ -615,15 +704,41 @@ void MCU_StartPeripherals(uint8_t motor_id)
     // Enter critical section to avoid ISR interference during peripheral setup
     MCU_EnterCriticalSection();
     
+#if defined(POSIF_ENC_HW)
+    Cy_TCPWM_Counter_Enable(ENC_POS_CNTR_HW, ENC_POS_CNTR_NUM);
+    Cy_TCPWM_TriggerStart_Single(ENC_POS_CNTR_HW, ENC_POS_CNTR_NUM);
+    Cy_TCPWM_Counter_Enable(ENC_TIME_BTW_TICKS_HW, ENC_TIME_BTW_TICKS_NUM);
+    Cy_TCPWM_MOTIF_Start(POSIF_ENC_HW); 
+#endif  
+    
+    // Enable and start peripherals for the first motor
+    mtb_mcdi_enable(&vres_0_motor_0_cfg);
+    mtb_mcdi_start(&vres_0_motor_0_cfg);
+
+#if defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC)
+    Cy_TCPWM_Counter_Enable(HALL_TIMER_HW, HALL_TIMER_NUM);
+    Cy_TCPWM_TriggerStart_Single(HALL_TIMER_HW, HALL_TIMER_NUM); 
+#endif
+
 #if defined (EXE_TIMER_ENABLED)
     //Start Execution time capture timer
     Cy_TCPWM_Counter_Enable(EXE_TIMER_HW, EXE_TIMER_NUM);
     Cy_TCPWM_TriggerStart_Single(EXE_TIMER_HW, EXE_TIMER_NUM);   
 #endif
-    
-    // Enable and start peripherals for the first motor
-    mtb_mcdi_enable(&vres_0_motor_0_cfg);
-    mtb_mcdi_start(&vres_0_motor_0_cfg);
+
+#if defined(N_HALL_EN_PORT) && (defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC))
+    if (motor[motor_id].params_ptr->sys.fb.mode == Hall)
+    { 
+        Cy_GPIO_Clr(N_HALL_EN_PORT, N_HALL_EN_PIN);
+    }
+#endif
+
+#if defined(ENC_EN_PORT) && (defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC))
+    if (motor[motor_id].params_ptr->sys.fb.mode == AqB_Enc)
+    { 
+        Cy_GPIO_Set(ENC_EN_PORT, ENC_EN_PIN);
+    }
+#endif
 
     // Exit critical section
     MCU_ExitCriticalSection();
@@ -634,12 +749,38 @@ void MCU_StopPeripherals(uint8_t motor_id)
     // Enter critical section to safely disable peripherals
     MCU_EnterCriticalSection();
 
-    // Disable peripherals for the first motor
-    mtb_mcdi_disable(&vres_0_motor_0_cfg);
+#if defined(ENC_EN_PORT) && (defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC))
+    if (motor[motor_id].params_ptr->sys.fb.mode == AqB_Enc)
+    { 
+        Cy_GPIO_Clr(ENC_EN_PORT, ENC_EN_PIN);
+    }
+#endif
+
+#if defined(N_HALL_EN_PORT) && (defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC))
+    if (motor[motor_id].params_ptr->sys.fb.mode == Hall)
+    { 
+        Cy_GPIO_Set(N_HALL_EN_PORT, N_HALL_EN_PIN);
+    }
+#endif
+
 #if defined (EXE_TIMER_ENABLED)    
     // Disable Execution time capture timer
     Cy_TCPWM_Counter_Disable(EXE_TIMER_HW, EXE_TIMER_NUM);
-#endif    
+#endif
+
+#if defined(CTRL_METHOD_RFO) || defined(CTRL_METHOD_TBC)
+    Cy_TCPWM_Counter_Disable(HALL_TIMER_HW, HALL_TIMER_NUM);
+#endif
+
+#if defined(POSIF_ENC_HW)
+    Cy_TCPWM_MOTIF_Stop(POSIF_ENC_HW); 
+    Cy_TCPWM_Counter_Disable(ENC_TIME_BTW_TICKS_HW, ENC_TIME_BTW_TICKS_NUM);
+    Cy_TCPWM_Counter_Disable(ENC_POS_CNTR_HW, ENC_POS_CNTR_NUM);
+#endif
+
+    // Disable peripherals for the first motor
+    mtb_mcdi_disable(&vres_0_motor_0_cfg);
+    
     // Exit critical section
     MCU_ExitCriticalSection();
 }

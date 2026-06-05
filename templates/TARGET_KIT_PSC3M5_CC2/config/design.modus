@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration app="BACKEND" formatVersion="15" lastSavedWith="Configurator Backend" lastSavedWithVersion="3.70.0" toolsPackage="ModusToolbox 3.7.0" xmlns="http://cypress.com/xsd/cydesignfile_v7">
+<Configuration app="BACKEND" formatVersion="15" lastSavedWith="Configurator Backend" lastSavedWithVersion="3.80.0" toolsPackage="ModusToolbox 3.8.0" xmlns="http://cypress.com/xsd/cydesignfile_v7">
     <Devices>
         <Device mpn="PSC3M5FDS2AFQ1">
             <BlockConfig>
@@ -47,12 +47,6 @@
                         <Alias value="CYBSP_MIKROBUS_UART_TX"/>
                     </Aliases>
                 </Block>
-                <Block location="ioss[0].port[4].pin[7]">
-                    <Aliases>
-                        <Alias value="N_HALL_EN"/>
-                        <Alias value="ENC_EN"/>
-                    </Aliases>
-                </Block>
                 <Block location="ioss[0].port[5].pin[0]">
                     <Aliases>
                         <Alias value="CYBSP_MIKROBUS_SPI_MOSI"/>
@@ -83,24 +77,6 @@
                 <Block location="ioss[0].port[6].pin[3]">
                     <Aliases>
                         <Alias value="CYBSP_CAN_TX"/>
-                    </Aliases>
-                </Block>
-                <Block location="ioss[0].port[7].pin[4]">
-                    <Aliases>
-                        <Alias value="HALL_0"/>
-                        <Alias value="ENC_A"/>
-                    </Aliases>
-                </Block>
-                <Block location="ioss[0].port[7].pin[5]">
-                    <Aliases>
-                        <Alias value="HALL_1"/>
-                        <Alias value="ENC_B"/>
-                    </Aliases>
-                </Block>
-                <Block location="ioss[0].port[7].pin[6]">
-                    <Aliases>
-                        <Alias value="HALL_2"/>
-                        <Alias value="ENC_Z"/>
                     </Aliases>
                 </Block>
                 <Block location="pass[0].sar[0].ch[3]">
@@ -361,6 +337,90 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
+                <Personality template="pin" version="3.0" instance="UmwN5KkyxwQ">
+                    <Block location="ioss[0].port[4].pin[7]" locked="true">
+                        <Aliases>
+                            <Alias value="N_HALL_EN"/>
+                            <Alias value="ENC_EN"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_STRONG_IN_OFF"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="0"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="0"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="pin" version="3.0" instance="XyQa6nZm8XY">
+                    <Block location="ioss[0].port[7].pin[4]" locked="true">
+                        <Aliases>
+                            <Alias value="HALL_0"/>
+                            <Alias value="ENC_A"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_HIGHZ"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="1"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="0"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="pin" version="3.0" instance="XEmFZ0GIytM">
+                    <Block location="ioss[0].port[7].pin[5]" locked="true">
+                        <Aliases>
+                            <Alias value="HALL_1"/>
+                            <Alias value="ENC_B"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_HIGHZ"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="1"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="0"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="pin" version="3.0" instance="Z05K2sXsFWY">
+                    <Block location="ioss[0].port[7].pin[6]" locked="true">
+                        <Aliases>
+                            <Alias value="HALL_2"/>
+                            <Alias value="ENC_Z"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_HIGHZ"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="0"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="0"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
                 <Personality template="pin" version="3.0" instance="laMF2sgM_JU">
                     <Block location="ioss[0].port[9].pin[4]" locked="true">
                         <Aliases>
@@ -503,6 +563,18 @@
                         <Param id="startOnReset" value="true"/>
                     </Parameters>
                 </Personality>
+                <Personality template="pclk_v2" version="1.0" instance="ylLgnD4LiD8">
+                    <Block location="peri[0].group[5].div_8[2]" locked="true">
+                        <Aliases>
+                            <Alias value="CLK_ENC"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="fracDivider" value="0"/>
+                        <Param id="intDivider" value="240"/>
+                        <Param id="startOnReset" value="true"/>
+                    </Parameters>
+                </Personality>
                 <Personality template="sysclocks" version="3.0" instance="cKJWuxvrhuQ">
                     <Block location="srss[0].clock[0]" locked="true"/>
                 </Personality>
@@ -528,7 +600,7 @@
                         <Param id="enableOutputDivider" value="false"/>
                     </Parameters>
                 </Personality>
-                <Personality template="hfclk" version="3.0" instance="NZINKVERJYY">
+                <Personality template="hfclk" version="4.0" instance="IC7m6SsDWv0">
                     <Block location="srss[0].clock[0].hfclk[0]" locked="true"/>
                     <Parameters>
                         <Param id="ClkHfCsv" value="false"/>
@@ -539,7 +611,7 @@
                         <Param id="sourceClockNumber" value="1"/>
                     </Parameters>
                 </Personality>
-                <Personality template="hfclk" version="3.0" instance="G1R1D5WEIlU">
+                <Personality template="hfclk" version="4.0" instance="ZO19nF8Ges0">
                     <Block location="srss[0].clock[0].hfclk[1]" locked="true"/>
                     <Parameters>
                         <Param id="ClkHfCsv" value="false"/>
@@ -550,7 +622,7 @@
                         <Param id="sourceClockNumber" value="1"/>
                     </Parameters>
                 </Personality>
-                <Personality template="hfclk" version="3.0" instance="sxsbOnNgS50">
+                <Personality template="hfclk" version="4.0" instance="5CwTg4MJPj0">
                     <Block location="srss[0].clock[0].hfclk[2]" locked="true"/>
                     <Parameters>
                         <Param id="ClkHfCsv" value="false"/>
@@ -561,7 +633,7 @@
                         <Param id="sourceClockNumber" value="0"/>
                     </Parameters>
                 </Personality>
-                <Personality template="hfclk" version="3.0" instance="ewPAERW0HBw">
+                <Personality template="hfclk" version="4.0" instance="KV-ChnrLghg">
                     <Block location="srss[0].clock[0].hfclk[3]" locked="true"/>
                     <Parameters>
                         <Param id="ClkHfCsv" value="false"/>
@@ -572,7 +644,7 @@
                         <Param id="sourceClockNumber" value="2"/>
                     </Parameters>
                 </Personality>
-                <Personality template="hfclk" version="3.0" instance="DI34q2WlAx4">
+                <Personality template="hfclk" version="4.0" instance="lE0mt2v7-F0">
                     <Block location="srss[0].clock[0].hfclk[4]" locked="true"/>
                     <Parameters>
                         <Param id="ClkHfCsv" value="false"/>
@@ -718,6 +790,138 @@
                         <Param id="swap_enable" value="false"/>
                         <Param id="trigger0Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
                         <Param id="trigger1Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="mxs40timercounter_ver2" version="1.0" instance="PTiQGDD0D10">
+                    <Block location="tcpwm[0].group[0].cnt[2]" locked="true">
+                        <Aliases>
+                            <Alias value="HALL_TIMER"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="Capture0Input" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="Capture1Input" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="ClockPrescaler" value="CY_TCPWM_COUNTER_PRESCALER_DIVBY_1"/>
+                        <Param id="Compare0" value="16384"/>
+                        <Param id="Compare1" value="16384"/>
+                        <Param id="Compare2" value="16384"/>
+                        <Param id="Compare3" value="16384"/>
+                        <Param id="CompareOrCapture" value="CY_TCPWM_COUNTER_MODE_CAPTURE"/>
+                        <Param id="CountDirection" value="CY_TCPWM_COUNTER_COUNT_UP"/>
+                        <Param id="CountInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="EnableCompare0Swap" value="false"/>
+                        <Param id="EnableCompare1Swap" value="false"/>
+                        <Param id="InterruptCC0" value="false"/>
+                        <Param id="InterruptCC1" value="false"/>
+                        <Param id="InterruptTC" value="false"/>
+                        <Param id="Period" value="4294967295"/>
+                        <Param id="ReloadInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="RunMode" value="CY_TCPWM_COUNTER_CONTINUOUS"/>
+                        <Param id="StartInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="StopInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="gf_enable" value="false"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="swap_enable" value="false"/>
+                        <Param id="trigger0Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                        <Param id="trigger1Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="mxs40timercounter_ver2" version="1.0" instance="gRoisEJlkGk">
+                    <Block location="tcpwm[0].group[1].cnt[6]" locked="true">
+                        <Aliases>
+                            <Alias value="ENC_POS_CNTR"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="Capture0Input" value="CY_TCPWM_INPUT_LEVEL"/>
+                        <Param id="Capture1Input" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="ClockPrescaler" value="CY_TCPWM_COUNTER_PRESCALER_DIVBY_1"/>
+                        <Param id="Compare0" value="16384"/>
+                        <Param id="Compare1" value="16384"/>
+                        <Param id="Compare2" value="16384"/>
+                        <Param id="Compare3" value="16384"/>
+                        <Param id="CompareOrCapture" value="CY_TCPWM_COUNTER_MODE_COMPARE"/>
+                        <Param id="CountDirection" value="CY_TCPWM_COUNTER_COUNT_UP"/>
+                        <Param id="CountInput" value="CY_TCPWM_INPUT_RISINGEDGE"/>
+                        <Param id="EnableCompare0Swap" value="false"/>
+                        <Param id="EnableCompare1Swap" value="false"/>
+                        <Param id="InterruptCC0" value="false"/>
+                        <Param id="InterruptCC1" value="false"/>
+                        <Param id="InterruptTC" value="false"/>
+                        <Param id="Period" value="65535"/>
+                        <Param id="ReloadInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="RunMode" value="CY_TCPWM_COUNTER_CONTINUOUS"/>
+                        <Param id="StartInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="StopInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="Timer_Direction_Mode" value="CY_TCPWM_COUNTER_DIRECTION_LEVEL"/>
+                        <Param id="gf_enable" value="false"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="swap_enable" value="false"/>
+                        <Param id="timer_direction_available" value="false"/>
+                        <Param id="trigger0Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                        <Param id="trigger1Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="mxs40timercounter_ver2" version="1.0" instance="hBZ9ZegfOnQ">
+                    <Block location="tcpwm[0].group[1].cnt[7]" locked="true">
+                        <Aliases>
+                            <Alias value="ENC_TIME_BTW_TICKS"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="Capture0Input" value="CY_TCPWM_INPUT_RISINGEDGE"/>
+                        <Param id="Capture1Input" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="ClockPrescaler" value="CY_TCPWM_COUNTER_PRESCALER_DIVBY_1"/>
+                        <Param id="Compare0" value="16384"/>
+                        <Param id="Compare1" value="16384"/>
+                        <Param id="Compare2" value="16384"/>
+                        <Param id="Compare3" value="16384"/>
+                        <Param id="CompareOrCapture" value="CY_TCPWM_COUNTER_MODE_CAPTURE"/>
+                        <Param id="CountDirection" value="CY_TCPWM_COUNTER_COUNT_UP"/>
+                        <Param id="CountInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="EnableCompare0Swap" value="false"/>
+                        <Param id="EnableCompare1Swap" value="false"/>
+                        <Param id="InterruptCC0" value="false"/>
+                        <Param id="InterruptCC1" value="false"/>
+                        <Param id="InterruptTC" value="false"/>
+                        <Param id="Period" value="65535"/>
+                        <Param id="ReloadInput" value="CY_TCPWM_INPUT_RISINGEDGE"/>
+                        <Param id="RunMode" value="CY_TCPWM_COUNTER_CONTINUOUS"/>
+                        <Param id="StartInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="StopInput" value="CY_TCPWM_INPUT_DISABLED"/>
+                        <Param id="gf_enable" value="false"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="swap_enable" value="false"/>
+                        <Param id="trigger0Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                        <Param id="trigger1Event" value="CY_TCPWM_CNT_TRIGGER_ON_DISABLED"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motif_quaddec" version="1.0" instance="mrCVPHDaZ5Q">
+                    <Block location="tcpwm[0].group[1].motif[0]" locked="true">
+                        <Aliases>
+                            <Alias value="POSIF_ENC"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="LowPassFilter" value="CY_LOWPASS_OF_2CLOCK_CYCLE"/>
+                        <Param id="Quadrature_Mode" value="CY_MOTIF_PD_QUAD_MODE"/>
+                        <Param id="clear_capture_event" value="CY_IGNORE_QUADDEC_EVENT"/>
+                        <Param id="clock_event" value="CY_FWD_QUADDEC_EVENT_TO_OUT0"/>
+                        <Param id="direction_event" value="CY_FWD_QUADDEC_EVENT_TO_OUT1"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="index_event" value="CY_IGNORE_QUADDEC_EVENT"/>
+                        <Param id="index_level_selector" value="false"/>
+                        <Param id="index_marker" value="CY_QUADDEC_NO_INDEX_MARKER_GENERATION"/>
+                        <Param id="index_signal" value="CY_QUADDEC_DISABLED"/>
+                        <Param id="period_clock_event" value="CY_FWD_QUADDEC_EVENT_TO_OUT2"/>
+                        <Param id="phA_signal" value="CY_QUADDEC_POSI0"/>
+                        <Param id="phB_signal" value="CY_QUADDEC_POSI1"/>
+                        <Param id="phaseA_edge_mode" value="CY_TCPWM_DETECT_ON_BOTH_EDGE"/>
+                        <Param id="phaseA_level_selector" value="false"/>
+                        <Param id="phaseB_edge_mode" value="CY_TCPWM_DETECT_ON_BOTH_EDGE"/>
+                        <Param id="phaseB_level_selector" value="false"/>
+                        <Param id="phase_signal_swap" value="false"/>
+                        <Param id="start_event" value="CY_IGNORE_QUADDEC_EVENT"/>
                     </Parameters>
                 </Personality>
                 <Personality template="3shunt" version="2.0" instance="l9fvJzUVAnQ">
@@ -925,8 +1129,37 @@
                     <Port name="tcpwm[0].group[1].cnt[2].tr_line[0]"/>
                 </Net>
                 <Net>
+                    <Port name="ioss[0].port[7].pin[4].digital_in[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].tr_motif_in[0]"/>
+                </Net>
+                <Net>
+                    <Port name="ioss[0].port[7].pin[5].digital_in[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].tr_motif_in[1]"/>
+                </Net>
+                <Net>
                     <Port name="pass[0].input_trigger[0].tr_a_in[0]"/>
                     <Port name="tcpwm[0].group[1].cnt[4].tr_out1[0]"/>
+                </Net>
+                <Net>
+                    <Port name="peri[0].group[5].div_8[1].clk[0]"/>
+                    <Port name="tcpwm[0].group[0].cnt[2].clock_counter_en[0]"/>
+                </Net>
+                <Net>
+                    <Port name="peri[0].group[5].div_8[2].clk[0]"/>
+                    <Port name="tcpwm[0].group[1].cnt[7].clock_counter_en[0]"/>
+                </Net>
+                <Net>
+                    <Port name="tcpwm[0].group[1].cnt[6].capture0[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].tr_motif_out[1]"/>
+                </Net>
+                <Net>
+                    <Port name="tcpwm[0].group[1].cnt[6].count[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].tr_motif_out[0]"/>
+                </Net>
+                <Net>
+                    <Port name="tcpwm[0].group[1].cnt[7].capture0[0]"/>
+                    <Port name="tcpwm[0].group[1].cnt[7].reload[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].tr_motif_out[2]"/>
                 </Net>
                 <Net>
                     <Port name="ioss[0].port[8].pin[0].digital_in[0]"/>
@@ -957,6 +1190,8 @@
                     <Port name="tcpwm[0].group[1].cnt[2].clock_counter_en[0]"/>
                     <Port name="tcpwm[0].group[1].cnt[3].clock_counter_en[0]"/>
                     <Port name="tcpwm[0].group[1].cnt[4].clock_counter_en[0]"/>
+                    <Port name="tcpwm[0].group[1].cnt[6].clock_counter_en[0]"/>
+                    <Port name="tcpwm[0].group[1].motif[0].clock_motif_en[0]"/>
                 </Net>
             </Netlist>
         </Device>

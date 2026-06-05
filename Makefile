@@ -98,7 +98,7 @@ DEFINES+=MOTOR_CTRL_NO_OF_SCOPE_CHANNELS=0x4
 # Motor phase U,V and W voltage measurement; only used in "Dyno" mode
 # Torque calculation in RFO control method; used in load profiler
 # Addition gain and offset configuration for ADC input
-#DEFINES+=MOTOR_CTRL_DISABLE_ADDON_FEATURES
+DEFINES+=MOTOR_CTRL_DISABLE_ADDON_FEATURES
 
 # Enable optional code that is ordinarily disabled by default.
 #
