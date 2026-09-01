@@ -9,19 +9,19 @@ This code example demonstrates 3-shunt Field-Oriented Control (FOC) for a Perman
 
 [View this README on GitHub.](https://github.com/Infineon/mtb-example-ce240243-foc-3-shunt)
 
-[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDAyNDMiLCJTcGVjIE51bWJlciI6IjAwMi00MDI0MyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IENvbnRyb2wgTUNVOiBQTVNNIEZPQyBTTCB3aXRoIDMtc2h1bnQiLCJyaWQiOiJhYmhpc2hlay5wcmFzaGFudEBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjMuMi4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
+[Provide feedback on this code example.](https://yourvoice.infineon.com/jfe/form/SV_1NTns53sK2yiljn?Q_EED=eyJVbmlxdWUgRG9jIElkIjoiQ0UyNDAyNDMiLCJTcGVjIE51bWJlciI6IjAwMi00MDI0MyIsIkRvYyBUaXRsZSI6IlBTT0MmdHJhZGU7IENvbnRyb2wgTUNVOiBQTVNNIEZPQyBTTCB3aXRoIDMtc2h1bnQiLCJyaWQiOiJhYmhpc2hlay5wcmFzaGFudEBpbmZpbmVvbi5jb20iLCJEb2MgdmVyc2lvbiI6IjMuMy4wIiwiRG9jIExhbmd1YWdlIjoiRW5nbGlzaCIsIkRvYyBEaXZpc2lvbiI6Ik1DRCIsIkRvYyBCVSI6IklDVyIsIkRvYyBGYW1pbHkiOiJQU09DIn0=)
 
 
 ## Requirements
 
 - [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.8 or later
--  ModusToolbox&trade; Motor Suite GUI : 2.9.0 or later
+- ModusToolbox&trade; Motor Suite GUI: 2.10.0 or later
 - Board support package (BSP) minimum required version:
   - KIT_PSC3M5_CC2: 1.0.3
   - REF_80VDC_3_5_KW_OPE2: 3.0.1
 - Programming language: C
 - Associated parts: All [PSOC&trade; Control C3 MCUs](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-control-arm-cortex-m33-mcu)
-- Motor Control Library : v3.2.0 or later 
+- Motor Control Library: v3.3.0
 
 ## Supported toolchains (make variable 'TOOLCHAIN')
 
@@ -31,14 +31,14 @@ This code example demonstrates 3-shunt Field-Oriented Control (FOC) for a Perman
 
 ## Supported kits (make variable 'TARGET')
 
-- [KIT_PSC3M5_CC2 Motor Control Card](https://www.infineon.com/evaluation-board/KIT-PSC3M5-CC2) (`KIT_PSC3M5_CC2`)) – Default value of `TARGET`
-- [3.5KW motor control reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF-80VDC-3-5KW-OPE2`)
+- [KIT_PSC3M5_CC2 Motor Control Card](https://www.infineon.com/evaluation-board/KIT-PSC3M5-CC2) (`KIT_PSC3M5_CC2`) – Default value of `TARGET`
+- [3.5 kW motor control reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF-80VDC-3-5KW-OPE2`)
 
 ## Hardware setup
 
-Refer to the respective kit quick start guide for the hardware setup information
--  [KIT_PSC3M5_MC1 PSOC&trade; Control C3M5 Complete System Motor Control Kit](https://www.infineon.com/KIT_PSC3M5_MC1) (`KIT_PSC3M5_MC1`)
--  [PSOC&trade; Control C3M5 80V, 3.5 kW BLDC motor drive reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF_80VDC_3_5_KW_OPE2`)
+Refer to the respective kit quick start guide for the hardware setup information.
+- [KIT_PSC3M5_MC1 PSOC&trade; Control C3M5 Complete System Motor Control Kit](https://www.infineon.com/evaluation-board/KIT-PSC3M5-MC1) (`KIT_PSC3M5_MC1`)
+- [PSOC&trade; Control C3M5 80V, 3.5 kW BLDC motor drive reference design](https://www.infineon.com/evaluation-board/REF-80VDC-3-5KW-OPE2) (`REF_80VDC_3_5_KW_OPE2`)
 
    <b>Note: In Kit "REF_80VDC_3_5_KW_OPE2", VBAT+ and VIN are connected out of the box. If the board fails to power up, verify that this bypass is intact.<b>
    
@@ -88,10 +88,10 @@ The 'project-creator-cli' tool can be used to create applications from a CLI ter
 
 Use a CLI terminal to invoke the 'project-creator-cli' tool. On Windows, use the command-line 'modus-shell' program provided in the ModusToolbox&trade; installation instead of a standard Windows command-line application. This shell provides access to all ModusToolbox&trade; tools. You can access it by typing "modus-shell" in the search box in the Windows menu. In Linux and macOS, you can use any terminal application.
 
-The following example clones the "[Motor Control PMSM FOC SL with 3-shunt](https://github.com/Infineon/mtb-example-240243-foc-3-shunt)" application with the desired name "PmsmFocSL3Shunt" configured for the *KIT_PSC3M5_CC2* BSP into the specified working directory, *C:/mtb_projects*:
+The following example clones the "[Motor Control PMSM FOC SL with 3-shunt](https://github.com/Infineon/mtb-example-ce240243-foc-3-shunt)" application with the desired name "PmsmFocSL3Shunt" configured for the *KIT_PSC3M5_CC2* BSP into the specified working directory, *C:/mtb_projects*:
 
    ```
-   project-creator-cli --board-id KIT_PSC3M5_CC2 --app-id mtb-example-240243-foc-3-shunt --user-app-name PmsmFocSL3Shunt --target-dir "C:/mtb_projects"
+   project-creator-cli --board-id KIT_PSC3M5_CC2 --app-id mtb-example-ce240243-foc-3-shunt --user-app-name PmsmFocSL3Shunt --target-dir "C:/mtb_projects"
    ```
 
 The 'project-creator-cli' tool has the following arguments:
@@ -343,6 +343,7 @@ Document title: *CE240243* – *Motor Control: PMSM FOC SL with 3-shunt*
  3.0.1   | Updated for motor-ctrl-lib 3.1.0
  3.1.0   | Updated as per motor-ctrl-lib 3.2.0
  3.2.0   | Added "REF_80VDC_3_5_KW_OPE2" Kit support
+ 3.3.0   | Updated as per motor-ctrl-lib 3.3.0
 <br>
 
 
